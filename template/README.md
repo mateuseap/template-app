@@ -29,11 +29,12 @@ npm test         # types, build, and the API from outside
 | File | What it is |
 |--|--|
 | `client/src/App.tsx` | The page |
+| `client/src/brand.css` | The colours and the letters, on top of Halora |
 | `client/src/api.ts` | The only place that talks to the server |
 | `server/items.ts` | An example of a resource. Copy it, then delete it |
 | `server/migrations/` | One SQL file for each change. Each runs once, at the start |
 | `server/app.ts` | Routes, headers and what happens when something breaks |
-| `project.json` | Name, sentence and hue |
+| `project.json` | Name, sentence and hue. The title, the icon and every colour come from here |
 
 ## Architecture
 
@@ -69,7 +70,7 @@ To go back, revert the commit and push.
 
 |  |  |
 |--|--|
-| **Page** | React 19, TypeScript 7, plain CSS with `light-dark()` |
+| **Page** | React 19, TypeScript 7, [Halora](https://designsystem.lab.mateuseap.com) 0.4 |
 | **API** | Hono on Node 26, which runs the TypeScript as it is |
 | **Database** | PostgreSQL 16, with plain SQL and numbered migrations |
 | **Metrics** | `prom-client`, on `/metrics` |
