@@ -94,6 +94,8 @@ flowchart LR
 
 To go back, revert the commit and push.
 
+When a package or the base has a known vulnerability, Core shows it and offers the repair: [Fix vulnerabilities](.github/workflows/fix.yml) updates what has a fix, tests it and builds the image again.
+
 ## Stack
 
 |  |  |

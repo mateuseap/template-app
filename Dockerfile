@@ -9,6 +9,8 @@ RUN npm test && npm prune --omit=dev
 # Node runs the TypeScript of the server as it is. Only the client is built.
 FROM node:26-alpine
 WORKDIR /app
+# What Alpine fixed since the base was built. Nothing here installs packages, so the installers of the base leave too.
+RUN apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules /opt/yarn-*
 ENV NODE_ENV=production
 COPY --from=build /app/node_modules node_modules
 COPY --from=build /app/dist dist
