@@ -1,0 +1,2 @@
+// Runs before the first paint: the light or dark that the visitor chose, or the one of their system. Comes from @originlabsbr/halora/theme-init.
+(function(){var c=document.documentElement,t="light",a="(prefers-color-scheme: dark)";try{var e=localStorage.getItem("theme");e==="light"||e==="dark"?t=e:matchMedia(a).matches&&(t="dark")}catch{try{matchMedia(a).matches&&(t="dark")}catch{}}c.setAttribute("data-theme",t)})();

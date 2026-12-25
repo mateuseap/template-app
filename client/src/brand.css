@@ -1,0 +1,35 @@
+/* The colours of this project, on top of Halora (https://designsystem.lab.mateuseap.com).
+   Everything comes from one number, the hue of project.json. Only the hue moves: the lightness stays, so any
+   number can be read in light and in dark. test/brand.test.mjs tries the 360 of them.
+   To use exact colours of a brand, change the values here. The test says which ones cannot be read. */
+:root {
+  --ha-font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --ha-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Behind the page */
+  --ha-canvas: light-dark(oklch(98.4% .004 var(--hue)), oklch(14.5% .008 var(--hue)));
+  --ha-surface: light-dark(#ffffff, oklch(17.5% .009 var(--hue)));
+  --ha-surface-2: light-dark(oklch(96.2% .008 var(--hue)), oklch(20% .012 var(--hue)));
+  --ha-code-bg: light-dark(oklch(96.2% .008 var(--hue)), oklch(18% .012 var(--hue)));
+
+  /* Text and buttons */
+  --ha-accent: light-dark(oklch(64% .19 var(--hue)), oklch(70% .18 var(--hue)));
+  --ha-accent-hover: light-dark(oklch(58% .19 var(--hue)), oklch(76% .16 var(--hue)));
+  --ha-accent-light: light-dark(oklch(76% .14 var(--hue)), oklch(80% .13 var(--hue)));
+  --ha-accent-fill: light-dark(oklch(50% .16 var(--hue)), oklch(50% .16 var(--hue)));
+  --ha-accent-fill-hover: light-dark(oklch(43% .15 var(--hue)), oklch(43% .15 var(--hue)));
+  --ha-accent-text: light-dark(oklch(44% .14 var(--hue)), oklch(82% .12 var(--hue)));
+  --ha-focus-ring: light-dark(oklch(50% .16 var(--hue)), oklch(80% .13 var(--hue)));
+  --ha-hl-from: light-dark(oklch(58% .19 var(--hue)), oklch(86% .11 var(--hue)));
+  --ha-hl-to: light-dark(oklch(44% .16 var(--hue)), oklch(68% .19 var(--hue)));
+
+  /* Light: the colour itself, and a second one a third of the way round */
+  --ha-ember: light-dark(oklch(93% .04 var(--hue)), oklch(22% .06 var(--hue)));
+  --ha-glow: light-dark(oklch(62% .19 calc(var(--hue) - 100)), oklch(62% .19 calc(var(--hue) - 100)));
+  --ha-light-a: light-dark(oklch(76% .15 var(--hue) / .25), oklch(64% .2 var(--hue) / .22));
+  --ha-light-b: light-dark(oklch(62% .19 calc(var(--hue) - 100) / .1), oklch(62% .19 calc(var(--hue) - 100) / .13));
+  --ha-light-c: light-dark(oklch(93% .05 var(--hue) / .9), oklch(24% .08 var(--hue) / .5));
+  --ha-halo: light-dark(oklch(76% .15 var(--hue) / .28), oklch(64% .2 var(--hue) / .2));
+  --ha-halo-soft: light-dark(oklch(76% .15 var(--hue) / .11), oklch(64% .2 var(--hue) / .09));
+  --ha-shadow-accent: 0 1px 2px rgb(0 0 0 / .1), 0 8px 20px -10px oklch(50% .16 var(--hue) / .7);
+}
