@@ -53,6 +53,7 @@ jobs:
         with:
           context: .
           load: true
+          no-cache: ${{ github.event_name == 'workflow_dispatch' }} # asked for: from nothing, on a base of today
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ github.sha }}
