@@ -1,0 +1,10 @@
+# The database for development: docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: app }
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck: { test: [CMD, pg_isready, -U, app], interval: 2s, retries: 15 }
+    volumes: [data:/var/lib/postgresql/data]
+volumes:
+  data:

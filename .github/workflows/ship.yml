@@ -1,0 +1,76 @@
+# Builds, tests and publishes the image. The server at home notices the new image and restarts the app by itself.
+# The same file in every template. GITHUB_TOKEN may not edit workflows, so nothing here depends on the project.
+name: Ship
+
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+permissions: { contents: read }
+
+concurrency:
+  group: ship-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Works once: in the first push of a repository made from the template, which gets its own name and README.
+  setup:
+    if: github.event_name == 'push' && !github.event.repository.is_template
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Give the project its name
+        if: hashFiles('template/setup.mjs') != ''
+        env:
+          NAME: ${{ github.event.repository.name }}
+          ABOUT: ${{ github.event.repository.description }}
+          YEAR_OF: ${{ github.event.repository.created_at }}
+        run: |
+          node template/setup.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: give the project its name"
+          git push
+
+  image:
+    needs: setup
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: read, packages: write }
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ github.ref }}" }
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build, with the tests inside
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Start it the way the server does, with its database when there is one
+        run: |
+          with=(-p 8080:8080)
+          if [ -f compose.yaml ]; then docker compose up -d --wait; with=(--network host --env-file .env.example); fi
+          docker run -d --name app --read-only --tmpfs /tmp --user 10001:10001 --cap-drop ALL "${with[@]}" "$IMAGE:latest"
+          curl -fsS --retry 20 --retry-delay 1 --retry-all-errors http://localhost:8080/healthz > /dev/null || { docker logs app; exit 1; }
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        if: github.event_name != 'pull_request' && !github.event.repository.is_template
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Publish
+        if: github.event_name != 'pull_request' && !github.event.repository.is_template
+        run: docker push --all-tags "$IMAGE"
